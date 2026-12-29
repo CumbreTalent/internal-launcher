@@ -14,7 +14,7 @@
 //   - it comes from the window of a tile the launcher itself opened in a frame
 //     (event.source is that frame's contentWindow);
 //   - event.origin is one of that tile's own addresses as served by /api/apps
-//     (`origins`: its vercel.app and offloadcrew.com homes), or, for a page
+//     (`origins`: its vercel.app and tradezip.build homes), or, for a page
 //     inside the launcher (url starting with "/"), the launcher's own origin;
 //   - `key` names a tile this person may open (it is in the tiles /api/apps
 //     returned for their role; unknown and forbidden keys look the same).

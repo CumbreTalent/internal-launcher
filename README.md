@@ -86,8 +86,8 @@ small `api/launch.js` route. Change the copy here, run `npm test`, then copy it
 out; never edit a copy in place.
 
 **In the launcher window or a new tab?** Apps open inside the launcher when
-they share its domain: the launcher on `apps.offloadcrew.com`, the apps on
-`*.offloadcrew.com`. Before the domain move, browsers treat each `vercel.app`
+they share its domain: the launcher on `apps.tradezip.build`, the apps on
+`*.tradezip.build`. Before the domain move, browsers treat each `vercel.app`
 address as an unrelated site and block logins inside a frame, so apps open in a
 new tab instead, still signed in. Staging always opens in a tab, because
 Vercel's own sign-in page refuses to show inside another page.
@@ -114,7 +114,7 @@ This writes `.launcher-keys.txt`, which git ignores, with two values.
 | `SUPABASE_ANON_KEY` | the matching anon key (`VITE_SUPABASE_ANON_KEY` there) |
 | `SUPABASE_SERVICE_ROLE_KEY` | the same project's service key, marked Sensitive. Used only by the People screen, behind the super-admin check, to create logins and set roles |
 | `LAUNCHER_SUPERADMIN_EMAILS` | the super admin's email (comma-separated if ever more than one) |
-| `LAUNCHER_USE_CUSTOM_DOMAINS` | `0` until the offloadcrew.com addresses work, then `1`. To move apps one at a time, list the keys whose address already works, e.g. `crm` or `crm,quotes` |
+| `LAUNCHER_USE_CUSTOM_DOMAINS` | `0` until the tradezip.build addresses work, then `1`. To move apps one at a time, list the keys whose address already works, e.g. `crm` or `crm,quotes` |
 | `LAUNCHER_SIGNING_KEY` | from `.launcher-keys.txt`. Add this **last**, once every app below is deployed |
 
 Tick Production and Preview for each. Until `LAUNCHER_SIGNING_KEY` is set, the
@@ -150,7 +150,7 @@ Open `api/_apps.js`. Each tile is one object:
   icon: 'ti-file-invoice',                        // any name from tabler.io/icons
   color: 'linear-gradient(160deg, #e8651a, #b23b1a)',
   legacy: 'https://offload-quote-builder.vercel.app', // where it lives today
-  custom: 'https://quotes.offloadcrew.com',       // where it lives after the domain move
+  custom: 'https://quotes.tradezip.build',       // where it lives after the domain move
   sso: true,                                      // the app has /api/launch
   embed: true,                                    // may open inside the launcher
   adminOnly: true,                                // optional: admins and super admin only
@@ -211,7 +211,7 @@ window.parent.postMessage({ type: 'offload:open-app', key: 'training', hash: '#m
 The rules are in `open-app.js` (shared with its test). The launcher acts only
 when the message comes from a frame it opened itself, from that tile's own
 address (`origins` in the `/api/apps` answer: the app's vercel.app and
-offloadcrew.com homes; for a page inside the launcher, the launcher's own
+tradezip.build homes; for a page inside the launcher, the launcher's own
 origin), and `key` names a tile this person may open. Unknown keys, tiles the
 role cannot see and other origins are ignored; a `hash` that is not a plain
 fragment is dropped. It then opens the tile as a tap would and puts `hash` on
@@ -224,29 +224,29 @@ in, so once the frame has loaded the launcher points it at the fragment again
 page. An app opened in a new tab instead (one that cannot be framed yet) loses
 the fragment on those receivers until the receiver forwards it.
 
-## Put it on offloadcrew.com
+## Put it on tradezip.build
 
 Each app stays its own Vercel project and gets a subdomain. In each project →
 **Settings → Domains**, add the hostname; Vercel shows the record to create at
-Namecheap.
+Porkbun.
 
 | Subdomain | Vercel project | Git branch |
 |---|---|---|
-| `apps.offloadcrew.com` | this launcher | main |
-| `quotes.offloadcrew.com` | offload-quote-builder | main |
-| `quotes-staging.offloadcrew.com` | offload-quote-builder | staging |
-| `console.offloadcrew.com` | tradezip-admin | main |
-| `console-staging.offloadcrew.com` | tradezip-admin | staging |
-| `training.offloadcrew.com` | offload-crew-training | main |
-| `invoices.offloadcrew.com` | invoice-chaser | main |
-| `crm.offloadcrew.com` | offload-crm | main |
-| `crm-staging.offloadcrew.com` | offload-crm | staging |
+| `apps.tradezip.build` | this launcher | main |
+| `quotes.tradezip.build` | offload-quote-builder | main |
+| `quotes-staging.tradezip.build` | offload-quote-builder | staging |
+| `console.tradezip.build` | tradezip-admin | main |
+| `console-staging.tradezip.build` | tradezip-admin | staging |
+| `training.tradezip.build` | offload-crew-training | main |
+| `invoices.tradezip.build` | invoice-chaser | main |
+| `crm.tradezip.build` | offload-crm | main |
+| `crm-staging.tradezip.build` | offload-crm | staging |
 
 Then set `LAUNCHER_USE_CUSTOM_DOMAINS=1` here and redeploy. (Until every address
 works, list just the ready ones instead, e.g. `LAUNCHER_USE_CUSTOM_DOMAINS=crm`:
 those tiles move and the rest stay on vercel.app.) Every app allows
-itself to be shown inside `https://apps.offloadcrew.com` and nowhere else.
-Also add `quotes.offloadcrew.com` to the Quote Builder's production host list
+itself to be shown inside `https://apps.tradezip.build` and nowhere else.
+Also add `quotes.tradezip.build` to the Quote Builder's production host list
 in `src/env.js`, or production shows the STAGING banner.
 
 ## Staging is locked to admins (no Vercel login)

@@ -72,10 +72,10 @@ test('the Knowledge tile replaces Workflows: a launcher page for admins and assi
 })
 
 test('tile origins: the addresses an embedded app may message the launcher from', () => {
-  assert.deepEqual(appOrigins(APPS.find(a => a.key === 'training')), ['https://offload-crew-training.vercel.app', 'https://training.offloadcrew.com'])
+  assert.deepEqual(appOrigins(APPS.find(a => a.key === 'training')), ['https://offload-crew-training.vercel.app', 'https://training.tradezip.build'])
   assert.deepEqual(appOrigins(APPS.find(a => a.key === 'knowledge')), [], 'launcher pages use the launcher origin')
   const byKey = Object.fromEntries(tilesFor('va', ENV).map(t => [t.key, t]))
-  assert.deepEqual(byKey.training.origins, ['https://offload-crew-training.vercel.app', 'https://training.offloadcrew.com'])
+  assert.deepEqual(byKey.training.origins, ['https://offload-crew-training.vercel.app', 'https://training.tradezip.build'])
   assert.deepEqual(byKey.knowledge.origins, [])
   // The same whichever address is in use, so a redirect between them still counts.
   assert.deepEqual(tilesFor('va', { ...ENV, LAUNCHER_USE_CUSTOM_DOMAINS: '1' }).find(t => t.key === 'training').origins, byKey.training.origins)
@@ -117,19 +117,19 @@ test('once unhidden: assistants get the CRM but never CRM Staging', () => {
   }
   assert.equal(crm.embed, true)
   assert.equal(crmStaging.embed, false)
-  assert.equal(tileUrl(crm, true), 'https://crm.offloadcrew.com')
-  assert.equal(tileUrl(crmStaging, true), 'https://crm-staging.offloadcrew.com')
+  assert.equal(tileUrl(crm, true), 'https://crm.tradezip.build')
+  assert.equal(tileUrl(crmStaging, true), 'https://crm-staging.tradezip.build')
 })
 
 test('CRM Staging only sends tickets to the CRM\'s own test addresses', () => {
   const crmStaging = APPS.find(a => a.key === 'crm-staging')
   assert.equal(previewOrigin(crmStaging, 'https://offload-crm-git-staging-cumbretalent-5400s-projects.vercel.app'), 'https://offload-crm-git-staging-cumbretalent-5400s-projects.vercel.app')
   assert.equal(previewOrigin(crmStaging, 'https://offload-crm-abc123-cumbretalent-5400s-projects.vercel.app'), 'https://offload-crm-abc123-cumbretalent-5400s-projects.vercel.app')
-  assert.equal(previewOrigin(crmStaging, 'https://crm-staging.offloadcrew.com'), 'https://crm-staging.offloadcrew.com')
-  assert.equal(previewOrigin(crmStaging, 'https://crm.offloadcrew.com'), null, 'not the live CRM')
+  assert.equal(previewOrigin(crmStaging, 'https://crm-staging.tradezip.build'), 'https://crm-staging.tradezip.build')
+  assert.equal(previewOrigin(crmStaging, 'https://crm.tradezip.build'), null, 'not the live CRM')
   assert.equal(previewOrigin(crmStaging, 'https://offload-quote-builder-x-cumbretalent-5400s-projects.vercel.app'), null, 'not another app')
   assert.equal(previewOrigin(crmStaging, 'https://offload-crm-x-cumbretalent-5400s-projects.vercel.app.evil.com'), null)
-  assert.equal(previewOrigin(crmStaging, 'http://crm-staging.offloadcrew.com'), null, 'https only')
+  assert.equal(previewOrigin(crmStaging, 'http://crm-staging.tradezip.build'), null, 'https only')
 })
 
 test('tilesFor: only the browser-safe fields are returned', () => {
@@ -160,20 +160,20 @@ test('custom-domain toggle switches every external tile, leaves launcher pages a
   const custom = tilesFor('superadmin', { ...ENV, LAUNCHER_USE_CUSTOM_DOMAINS: '1' })
   const local = new Set(['Knowledge', 'People'])
   for (const t of legacy) if (!local.has(t.label)) assert.match(t.url, /\.vercel\.app/)
-  for (const t of custom) if (!local.has(t.label)) assert.match(t.url, /^https:\/\/[a-z-]+\.offloadcrew\.com$/)
+  for (const t of custom) if (!local.has(t.label)) assert.match(t.url, /^https:\/\/[a-z-]+\.tradezip\.build$/)
   assert.equal(custom.find(t => t.label === 'Knowledge').url, '/knowledge.html')
   assert.equal(custom.find(t => t.label === 'People').url, '/people.html')
   assert.equal(tileUrl(APPS.find(a => a.key === 'knowledge'), true), '/knowledge.html')
 })
 
-test('a list of keys switches only those tiles to offloadcrew.com', () => {
+test('a list of keys switches only those tiles to tradezip.build', () => {
   const url = (env, label) => tilesFor('superadmin', { ...ENV, ...env }).find(t => t.label === label).url
   const crmOnly = { LAUNCHER_USE_CUSTOM_DOMAINS: 'crm' }
-  assert.equal(url(crmOnly, 'CRM'), 'https://crm.offloadcrew.com')
+  assert.equal(url(crmOnly, 'CRM'), 'https://crm.tradezip.build')
   for (const t of tilesFor('superadmin', { ...ENV, ...crmOnly })) {
     if (t.label !== 'CRM' && /^https:/.test(t.url)) assert.match(t.url, /\.vercel\.app$/, t.label)
   }
-  assert.equal(url({ LAUNCHER_USE_CUSTOM_DOMAINS: ' quotes , crm ' }, 'CRM'), 'https://crm.offloadcrew.com')
+  assert.equal(url({ LAUNCHER_USE_CUSTOM_DOMAINS: ' quotes , crm ' }, 'CRM'), 'https://crm.tradezip.build')
   for (const off of ['0', '', 'yes', 'crm-staging']) assert.match(url({ LAUNCHER_USE_CUSTOM_DOMAINS: off }, 'CRM'), /\.vercel\.app$/, off)
 })
 
@@ -184,7 +184,7 @@ test('every tile has a legacy and custom address, or a same-host url; keys are u
     keys.add(a.key)
     if (a.url) { assert.match(a.url, /^\//); continue }
     assert.match(a.legacy, /^https:\/\//)
-    assert.match(a.custom, /^https:\/\/[a-z-]+\.offloadcrew\.com$/)
+    assert.match(a.custom, /^https:\/\/[a-z-]+\.tradezip\.build$/)
   }
 })
 

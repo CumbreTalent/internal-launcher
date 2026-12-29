@@ -97,7 +97,7 @@ function baseHeaders(res) {
 // it stays neutral and readable in light and dark.
 export function sendPage(res, status, { title, message, launcherUrl, continueUrl, continueLabel } = {}) {
   baseHeaders(res)
-  const home = launcherUrl || process.env.LAUNCHER_URL || 'https://apps.offloadcrew.com'
+  const home = launcherUrl || process.env.LAUNCHER_URL || 'https://apps.tradezip.build'
   const links = [
     continueUrl ? `<a href="${esc(continueUrl)}">${esc(continueLabel || 'Continue to sign in')}</a>` : '',
     `<a href="${esc(home)}" target="_top">Back to the launcher</a>`,
