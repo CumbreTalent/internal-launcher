@@ -13,7 +13,7 @@ const { openAppRequest } = sandbox.window.LauncherMessages
 // Arrays made in the other realm have another Array.prototype; copy them here.
 const allowedOrigins = (...args) => Array.from(sandbox.window.LauncherMessages.allowedOrigins(...args))
 
-const SELF = 'https://apps.offloadcrew.com'
+const SELF = 'https://apps.tradezip.build'
 const tiles = tilesFor('va', ENV)
 const tile = key => tiles.find(t => t.key === key)
 const knowledgeWin = {}, trainingWin = {}, strangerWin = {}
@@ -29,13 +29,13 @@ test('the Knowledge page (launcher origin) may open Crew Training at a fragment'
 })
 
 test('an external app may message from either of its own addresses, nowhere else', () => {
-  for (const origin of ['https://offload-crew-training.vercel.app', 'https://training.offloadcrew.com']) {
+  for (const origin of ['https://offload-crew-training.vercel.app', 'https://training.tradezip.build']) {
     assert.equal(msg({ type: 'offload:open-app', key: 'knowledge', hash: '#subs/tasks' }, { source: trainingWin, origin }).tile.key, 'knowledge', origin)
   }
-  for (const origin of [SELF, 'https://evil.example', 'https://training.offloadcrew.com.evil.example', 'http://training.offloadcrew.com', 'null', '']) {
+  for (const origin of [SELF, 'https://evil.example', 'https://training.tradezip.build.evil.example', 'http://training.tradezip.build', 'null', '']) {
     assert.equal(msg({ type: 'offload:open-app', key: 'knowledge' }, { source: trainingWin, origin }), null, origin)
   }
-  assert.deepEqual(allowedOrigins(tile('training'), SELF), ['https://offload-crew-training.vercel.app', 'https://training.offloadcrew.com'])
+  assert.deepEqual(allowedOrigins(tile('training'), SELF), ['https://offload-crew-training.vercel.app', 'https://training.tradezip.build'])
   assert.deepEqual(allowedOrigins(tile('knowledge'), SELF), [SELF])
 })
 

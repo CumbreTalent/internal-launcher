@@ -7,18 +7,18 @@
 // Each tile:
 //   key     — stable id; also the app name inside launch tickets
 //   legacy  — where the app lives today (*.vercel.app)
-//   custom  — where it lives once the offloadcrew.com subdomains are added
+//   custom  — where it lives once the tradezip.build subdomains are added
 //             (LAUNCHER_USE_CUSTOM_DOMAINS=1 switches every tile; a list of
 //             keys, e.g. crm,quotes, switches only those)
 //   url     — instead of legacy/custom, for pages inside the launcher itself
 //   sso     — the app has the /api/launch receiver, so opening it from the
 //             launcher signs the person in automatically
 //   embed   — open inside the launcher window. Only happens when the app and
-//             the launcher share a domain (offloadcrew.com); otherwise the app
+//             the launcher share a domain (tradezip.build); otherwise the app
 //             opens in a new tab. Staging stays in a new tab because Vercel's
 //             own sign-in page refuses to load inside another page.
 //   previewHosts   — for staging tiles: the other test addresses of the same app
-//             (every Vercel preview build, and the future offloadcrew.com
+//             (every Vercel preview build, and the future tradezip.build
 //             staging address). The staging lock sends admins back to the
 //             exact one they came from, so tickets may only go to these.
 //   adminOnly      — admins and the super admin only (hidden from assistants)
@@ -33,7 +33,7 @@ export const APPS = [
     icon: 'ti-file-invoice',
     color: 'linear-gradient(160deg, #e8651a, #b23b1a)',
     legacy: 'https://offload-quote-builder.vercel.app',
-    custom: 'https://quotes.offloadcrew.com',
+    custom: 'https://quotes.tradezip.build',
     sso: true,
     embed: true,
   },
@@ -45,8 +45,8 @@ export const APPS = [
     badge: 'TEST',
     adminOnly: true,
     legacy: 'https://offload-quote-builder-git-staging-cumbretalent-5400s-projects.vercel.app',
-    custom: 'https://quotes-staging.offloadcrew.com',
-    previewHosts: [/^offload-quote-builder-[a-z0-9-]+-cumbretalent-5400s-projects\.vercel\.app$/, /^quotes-staging\.offloadcrew\.com$/],
+    custom: 'https://quotes-staging.tradezip.build',
+    previewHosts: [/^offload-quote-builder-[a-z0-9-]+-cumbretalent-5400s-projects\.vercel\.app$/, /^quotes-staging\.tradezip\.build$/],
     sso: true,
     embed: false,
   },
@@ -61,7 +61,7 @@ export const APPS = [
     // Use Admin Staging meanwhile. Delete this line to bring the tile back.
     hidden: true,
     legacy: 'https://tradezip-admin.vercel.app',
-    custom: 'https://console.offloadcrew.com',
+    custom: 'https://console.tradezip.build',
     sso: true,
     embed: true,
   },
@@ -73,8 +73,8 @@ export const APPS = [
     badge: 'TEST',
     adminOnly: true,
     legacy: 'https://tradezip-admin-git-staging-cumbretalent-5400s-projects.vercel.app',
-    custom: 'https://console-staging.offloadcrew.com',
-    previewHosts: [/^tradezip-admin-[a-z0-9-]+-cumbretalent-5400s-projects\.vercel\.app$/, /^console-staging\.offloadcrew\.com$/],
+    custom: 'https://console-staging.tradezip.build',
+    previewHosts: [/^tradezip-admin-[a-z0-9-]+-cumbretalent-5400s-projects\.vercel\.app$/, /^console-staging\.tradezip\.build$/],
     sso: true,
     embed: false,
   },
@@ -84,7 +84,7 @@ export const APPS = [
     icon: 'ti-user-plus',
     color: 'linear-gradient(160deg, #3a9d5d, #1a7a3c)',
     legacy: 'https://offload-crew-training.vercel.app',
-    custom: 'https://training.offloadcrew.com',
+    custom: 'https://training.tradezip.build',
     sso: true,
     embed: true,
   },
@@ -94,7 +94,7 @@ export const APPS = [
     icon: 'ti-cash-banknote',
     color: 'linear-gradient(160deg, #60a5fa, #2563eb)',
     legacy: 'https://invoice-chaser-silk.vercel.app',
-    custom: 'https://invoices.offloadcrew.com',
+    custom: 'https://invoices.tradezip.build',
     sso: true,
     embed: true,
   },
@@ -107,7 +107,7 @@ export const APPS = [
     icon: 'ti-address-book',
     color: 'linear-gradient(160deg, #f472b6, #be185d)',
     legacy: 'https://offload-crm.vercel.app',
-    custom: 'https://crm.offloadcrew.com',
+    custom: 'https://crm.tradezip.build',
     sso: true,
     embed: true,
   },
@@ -122,8 +122,8 @@ export const APPS = [
     // Preview settings in the CRM's README). Delete this line to bring it back.
     hidden: true,
     legacy: 'https://offload-crm-git-staging-cumbretalent-5400s-projects.vercel.app',
-    custom: 'https://crm-staging.offloadcrew.com',
-    previewHosts: [/^offload-crm-[a-z0-9-]+-cumbretalent-5400s-projects\.vercel\.app$/, /^crm-staging\.offloadcrew\.com$/],
+    custom: 'https://crm-staging.tradezip.build',
+    previewHosts: [/^offload-crm-[a-z0-9-]+-cumbretalent-5400s-projects\.vercel\.app$/, /^crm-staging\.tradezip\.build$/],
     sso: true,
     embed: false,
   },
@@ -197,7 +197,7 @@ export const isAdminLevel = role => role === 'superadmin' || role === 'admin'
 // Apps only know admin and assistant: a super admin opens them as an admin.
 export const ticketRole = role => (isAdminLevel(role) ? 'admin' : role)
 
-// Whether this tile opens at its offloadcrew.com address. "1" switches every
+// Whether this tile opens at its tradezip.build address. "1" switches every
 // tile; a comma-separated list of keys ("crm,quotes") switches only those, so
 // each app can move as soon as its own address works. Anything else: none.
 export function useCustomDomain(app, env = process.env) {

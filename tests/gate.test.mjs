@@ -127,7 +127,7 @@ test('previewOrigin: only this app\'s own test addresses', () => {
   const con = APPS.find(a => a.key === 'console-staging')
   assert.equal(previewOrigin(qb, 'https://offload-quote-builder-git-feat-x-cumbretalent-5400s-projects.vercel.app/some/page'), 'https://offload-quote-builder-git-feat-x-cumbretalent-5400s-projects.vercel.app')
   assert.equal(previewOrigin(qb, 'https://offload-quote-builder-abc123-cumbretalent-5400s-projects.vercel.app'), 'https://offload-quote-builder-abc123-cumbretalent-5400s-projects.vercel.app')
-  assert.equal(previewOrigin(qb, 'https://quotes-staging.offloadcrew.com'), 'https://quotes-staging.offloadcrew.com')
+  assert.equal(previewOrigin(qb, 'https://quotes-staging.tradezip.build'), 'https://quotes-staging.tradezip.build')
   for (const bad of [
     'https://evil.example', 'http://offload-quote-builder-git-staging-cumbretalent-5400s-projects.vercel.app',
     'https://offload-quote-builder-git-staging-cumbretalent-5400s-projects.vercel.app.evil.example',

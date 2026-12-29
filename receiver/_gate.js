@@ -19,7 +19,7 @@
 
 export const GATE_COOKIE = 'offload_gate'
 export const GATE_TTL_S = 12 * 60 * 60
-const DEFAULT_LAUNCHER_URL = 'https://internal-launcher.vercel.app'
+const DEFAULT_LAUNCHER_URL = 'https://apps.tradezip.build'
 
 const enc = new TextEncoder()
 

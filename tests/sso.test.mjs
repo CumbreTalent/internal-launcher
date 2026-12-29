@@ -96,14 +96,14 @@ test('launch: string bodies are parsed; custom domains are used when switched on
   const res = await callLaunch(lreq('tok:owner@offloadcrew.com', JSON.stringify({ app: 'console-staging' })), { ...LAUNCHER_ENV, LAUNCHER_USE_CUSTOM_DOMAINS: '1' })
   assert.equal(res.statusCode, 200)
   const u = new URL(res.body.url)
-  assert.equal(u.origin, 'https://console-staging.offloadcrew.com')
+  assert.equal(u.origin, 'https://console-staging.tradezip.build')
   assert.equal(verifyTicket(u.searchParams.get('ticket'), { publicKey: KEYS.publicKey, audience: 'console-staging', now: NOW }).claims.role, 'admin')
 })
 
 test('launch: a tile on the custom-domain list gets its ticket there; others stay on vercel.app', async () => {
   const env = { ...LAUNCHER_ENV, LAUNCHER_USE_CUSTOM_DOMAINS: 'crm' }
   const crm = new URL((await callLaunch(lreq('tok:owner@offloadcrew.com', { app: 'crm' }), env)).body.url)
-  assert.equal(crm.origin + crm.pathname, 'https://crm.offloadcrew.com/api/launch')
+  assert.equal(crm.origin + crm.pathname, 'https://crm.tradezip.build/api/launch')
   assert.equal(verifyTicket(crm.searchParams.get('ticket'), { publicKey: KEYS.publicKey, audience: 'crm', now: NOW }).ok, true)
   const quotes = new URL((await callLaunch(lreq('tok:owner@offloadcrew.com', { app: 'quotes' }), env)).body.url)
   assert.equal(quotes.origin, 'https://offload-quote-builder.vercel.app')
@@ -163,7 +163,7 @@ test('launch: auth failures mirror /api/apps', async () => {
 
 // ── Receiver: what every app runs ──
 
-const APP_ENV = { LAUNCHER_PUBLIC_KEY: KEYS.publicKey, LAUNCHER_URL: 'https://apps.offloadcrew.com' }
+const APP_ENV = { LAUNCHER_PUBLIC_KEY: KEYS.publicKey, LAUNCHER_URL: 'https://apps.tradezip.build' }
 const rreq = (t, method = 'GET') => ({ method, url: t === undefined ? '/api/launch' : `/api/launch?ticket=${encodeURIComponent(t)}`, headers: {} })
 
 test('receive: valid ticket returns claims; failures render a page, never claims', () => {
@@ -184,7 +184,7 @@ test('receive: valid ticket returns claims; failures render a page, never claims
     assert.match(res.text, text)
     assert.equal(res.headers['Cache-Control'], 'no-store')
     assert.equal(res.headers['Referrer-Policy'], 'no-referrer')
-    assert.match(res.text, /apps\.offloadcrew\.com/)
+    assert.match(res.text, /apps\.tradezip\.build/)
   }
 
   res = fakeRes()
