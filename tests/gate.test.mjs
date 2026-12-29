@@ -79,7 +79,7 @@ test('gate: a preview without the cookie is locked, with a link back through the
     const page = await gate(req('/'))
     assert.equal(page.status, 403)
     const html = await page.text()
-    assert.match(html, /QB Staging is for Offload Crew admins/)
+    assert.match(html, /QB Staging is for Tradezip admins/)
     assert.ok(html.includes('https://launcher.example/?open=quotes-staging&amp;origin=https%3A%2F%2Foffload-quote-builder-git-staging-x.vercel.app'))
     assert.equal(page.headers.get('cache-control'), 'no-store')
 

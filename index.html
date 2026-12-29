@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>Offload Crew Launcher</title>
+  <title>Tradezip Launcher</title>
 
   <!-- iOS "Add to Home Screen" / installed-app support -->
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Offload Crew">
-  <meta name="application-name" content="Offload Crew Launcher">
+  <meta name="apple-mobile-web-app-title" content="Tradezip">
+  <meta name="application-name" content="Tradezip Launcher">
   <meta name="theme-color" content="#0b1020">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -216,7 +216,7 @@
 <body>
   <main class="home" id="home">
     <div class="top">
-      <div class="brand">Offload Crew</div>
+      <div class="brand">Tradezip</div>
       <div class="clock" id="clock">--:--</div>
       <div class="date" id="date">—</div>
       <div class="greeting" id="greeting">Internal tools</div>
@@ -225,7 +225,7 @@
     <nav class="grid hidden" id="grid" aria-label="Apps"></nav>
 
     <form class="card hidden" id="login" autocomplete="on" novalidate>
-      <h2>Sign in to Offload Crew</h2>
+      <h2>Sign in to Tradezip</h2>
       <p>One sign-in opens every tool. Use your Quote Builder email and password.</p>
       <div class="field">
         <label for="email">Email</label>
@@ -242,7 +242,7 @@
     <div class="notice" id="notice">Loading…</div>
 
     <div class="footer">
-      <span>Offload Crew Launcher · internal use only</span>
+      <span>Tradezip Launcher · internal use only</span>
       <span class="who hidden" id="who"></span>
     </div>
   </main>
@@ -285,7 +285,7 @@
   <script>
     const $ = id => document.getElementById(id)
     const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
-    const HOME_TITLE = 'Offload Crew Launcher'
+    const HOME_TITLE = 'Tradezip Launcher'
 
     let tiles = []                 // what /api/apps returned for this person
     const running = new Map()      // key → { tile, el, iframe, splash, home, hash }
@@ -386,7 +386,7 @@
       $('bar-icon').style.background = tile.color
       $('bar-icon').innerHTML = `<i class="ti ${esc(tile.icon)}"></i>`
       $('bar-label').textContent = tile.label
-      document.title = `${tile.label} · Offload Crew`
+      document.title = `${tile.label} · Tradezip`
       $('stage').setAttribute('aria-hidden', 'false')
       document.body.classList.add('app-open')
       markRunning()

@@ -1,4 +1,4 @@
-// Tile list and role rules for the Offload Crew Launcher.
+// Tile list and role rules for the Tradezip Launcher.
 //
 // Server-side only: the underscore prefix keeps Vercel from deploying it as a
 // route. A browser only ever receives the tiles its role may open, so the

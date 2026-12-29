@@ -6,7 +6,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Knowledge · Offload Crew</title>
+<title>Knowledge · Tradezip</title>
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <script src="auth.js"></script>
 <script>
@@ -31,7 +31,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap">
 <style>
 /* Layout: a top bar with search and filters, a left rail of sections, one scrolling content column.
-   On phones the rail becomes a horizontal chip row under the bar. Palette follows the Offload Crew Launcher,
+   On phones the rail becomes a horizontal chip row under the bar. Palette follows the Tradezip Launcher,
    dark only: the page lives inside the launcher's dark app window. */
 :root {
   --bg:#0f0f0f; --surface:#181818; --surface2:#212121; --surface3:#2b2b2b; --border:#2e2e2e; --border2:#3d3d3d;
@@ -226,7 +226,7 @@ mark { background: color-mix(in srgb, var(--warn) 35%, transparent); color: inhe
 </style>
 
 <div class="bar">
-  <div class="brand">Offload <span>Knowledge</span> <small>services · onboarding · access</small></div>
+  <div class="brand">Tradezip <span>Knowledge</span> <small>services · onboarding · access</small></div>
   <div class="controls">
     <input id="q" class="search" type="search" placeholder="Search tasks, steps, access…" aria-label="Search" autocomplete="off">
     <div class="seg" role="group" aria-label="Plan">
@@ -424,8 +424,8 @@ function renderPath() {
   return `<div class="head"><span class="eyebrow">One path for every client · day 1 to day 90</span><h1 class="display">Client onboarding path</h1><p class="lede">${esc(DATA.clientPath.intro)}</p></div>
     <div class="path">${DATA.clientPath.phases.map((p, i) => `${p.id === 'agreement' || p.id === 'day14' ? '' : ''}<div class="phase" id="phase-${p.id}">
       <div class="phase-head"><span class="n num">${i + 1}</span><div><h3>${esc(p.name)}</h3><span class="when">${esc(p.when)}</span><p>${esc(p.goal)}</p></div></div>
-      <div class="lanes">${lane('Offload Crew', p.offload, 'var(--accent2)')}${lane('The client (GC)', p.client, 'var(--blue)')}${lane('The assistant', p.va, 'var(--good)')}</div>
-      <div class="section-head"><span></span>${copyBtn([...p.offload.map(x => 'Offload: ' + x), ...p.client.map(x => 'GC: ' + x), ...p.va.map(x => 'VA: ' + x)])}</div>
+      <div class="lanes">${lane('Tradezip', p.offload, 'var(--accent2)')}${lane('The client (GC)', p.client, 'var(--blue)')}${lane('The assistant', p.va, 'var(--good)')}</div>
+      <div class="section-head"><span></span>${copyBtn([...p.offload.map(x => 'Tradezip: ' + x), ...p.client.map(x => 'GC: ' + x), ...p.va.map(x => 'VA: ' + x)])}</div>
     </div>${gates[p.id] ? `<div class="gate">${gates[p.id]}</div>` : ''}`).join('')}</div>`;
 }
 
@@ -490,7 +490,7 @@ function renderSearch() {
     c.access.forEach(r => { if ([r.system, r.level, r.when].some(has)) out.push({ where: a.short + ' · access', view: a.id, sub: 'client', text: `<b>${hl(r.system)}</b> ${hl(r.level)}` }); });
     [['Hands over', c.inputs], ['Decides', c.decisions]].forEach(([l, items]) => items.forEach(x => { if (has(x)) out.push({ where: a.short + ' · client', view: a.id, sub: 'client', text: `<b>${l}</b> ${hl(x)}` }); }));
   });
-  DATA.clientPath.phases.forEach(p => [['Offload', p.offload], ['GC', p.client], ['VA', p.va]].forEach(([l, items]) => items.forEach(x => { if (has(x)) out.push({ where: 'Client path', view: 'path', text: `<b>${esc(p.name)} · ${l}</b> ${hl(x)}` }); })));
+  DATA.clientPath.phases.forEach(p => [['Tradezip', p.offload], ['GC', p.client], ['VA', p.va]].forEach(([l, items]) => items.forEach(x => { if (has(x)) out.push({ where: 'Client path', view: 'path', text: `<b>${esc(p.name)} · ${l}</b> ${hl(x)}` }); })));
   const f = DATA.vaFoundation;
   [['Vetting', f.vetting], ['Internal setup', f.internalSetup], ['Placement brief', f.placementBrief], ['Working rules', f.workingRules], ['Brush-up cadence', f.brushUpCadence]].forEach(([l, items]) => items.forEach(x => { if (has(x)) out.push({ where: 'VA foundation', view: 'va', text: `<b>${l}</b> ${hl(x)}` }); }));
   f.trainingPath.forEach(s => s.items.forEach(x => { if (has(x) || has(s.stage)) out.push({ where: 'VA foundation', view: 'va', text: `<b>${esc(s.stage)}</b> ${hl(x)}` }); }));
@@ -520,7 +520,7 @@ function render() {
   if (state.q.length >= 2) html = renderSearch();
   else if (AREA[state.view]) html = renderArea(AREA[state.view]);
   else html = ({ overview: renderOverview, va: renderVA, path: renderPath, access: renderAccess, clients: renderClients, sales: renderSales }[state.view] || renderOverview)();
-  page.innerHTML = html + `<div class="foot">Built from ${DATA.sources.filter(s => s.url).map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name.replace('offloadcrew.com · ', ''))}</a>`).join(', ')} on offloadcrew.com, the Client Onboarding Checklist, the Crew Training desks and the Offload CRM. Updated ${esc(DATA.updatedOn)}.</div>`;
+  page.innerHTML = html + `<div class="foot">Built from ${DATA.sources.filter(s => s.url).map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name.replace('offloadcrew.com · ', ''))}</a>`).join(', ')} on offloadcrew.com, the Client Onboarding Checklist, the Crew Training desks and the Tradezip CRM. Updated ${esc(DATA.updatedOn)}.</div>`;
   renderRail();
   document.querySelectorAll('[data-plan]').forEach(b => b.classList.toggle('on', b.dataset.plan === state.plan));
 }
