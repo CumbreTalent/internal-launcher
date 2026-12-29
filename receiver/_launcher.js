@@ -1,4 +1,4 @@
-// Offload Crew Launcher — sign-in receiver.
+// Tradezip Launcher — sign-in receiver.
 //
 // Every app the launcher opens carries an IDENTICAL copy of this file as
 // api/_launcher.js (api/_launcher.mjs in Crew Training). The canonical copy
@@ -143,7 +143,7 @@ const REASON_TEXT = {
   'bad-signature': 'This sign-in link is not valid. Open the app again from the launcher.',
   'malformed': 'This sign-in link is not valid. Open the app again from the launcher.',
   'wrong-issuer': 'This sign-in link is not valid. Open the app again from the launcher.',
-  'missing': 'Open this app from the Offload Crew Launcher to sign in automatically.',
+  'missing': 'Open this app from the Tradezip Launcher to sign in automatically.',
 }
 
 // Reads and verifies ?ticket=…. Returns the claims, or sends an explanatory
@@ -151,7 +151,7 @@ const REASON_TEXT = {
 export function receive(req, res, { appName, audience, env = process.env, now = Date.now() } = {}) {
   if (req.method !== 'GET' && req.method !== 'HEAD') {
     res.setHeader('Allow', 'GET')
-    sendPage(res, 405, { title: 'Not allowed', message: 'Open this app from the Offload Crew Launcher.' })
+    sendPage(res, 405, { title: 'Not allowed', message: 'Open this app from the Tradezip Launcher.' })
     return null
   }
   const continueUrl = '/'

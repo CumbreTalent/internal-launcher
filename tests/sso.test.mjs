@@ -171,7 +171,7 @@ test('receive: valid ticket returns claims; failures render a page, never claims
   assert.equal(receive(rreq(ticket()), res, { appName: 'Quote Builder', audience: 'quotes', env: APP_ENV, now: NOW }).sub, 'va@example.com')
 
   const cases = [
-    [rreq(undefined), 400, /Open this app from the Offload Crew Launcher/],
+    [rreq(undefined), 400, /Open this app from the Tradezip Launcher/],
     [rreq('junk'), 401, /not valid/],
     [rreq(ticket()), 401, /expired/, NOW + 600_000],
     [rreq(ticket({ aud: 'console' })), 401, /different app/],

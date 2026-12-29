@@ -1,6 +1,6 @@
-# Offload Crew Launcher
+# Tradezip Launcher
 
-The one place to open every Offload Crew internal tool. It looks and works
+The one place to open every Tradezip internal tool. It looks and works
 like a phone home screen: sign in once, tap an app, and it opens full-screen
 inside the launcher, already signed in. A Home button takes you back, and apps
 you have opened keep running, so switching between them is instant.
@@ -136,7 +136,7 @@ visit. The CRM also follows the launcher's role on every visit, so changing
 someone between Admin and Assistant on People changes their CRM access too.
 
 Check an app is ready by opening `<app address>/api/launch` directly. It
-should say "Open this app from the Offload Crew Launcher". If it says
+should say "Open this app from the Tradezip Launcher". If it says
 "launcher sign-in is not set up yet", a setting is missing.
 
 ## Edit your apps

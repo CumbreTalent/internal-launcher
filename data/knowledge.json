@@ -1,7 +1,7 @@
 {
   "schema": "offload-knowledge/1",
   "updatedOn": "2026-10-25",
-  "title": "Offload Crew Knowledge Center",
+  "title": "Tradezip Knowledge Center",
   "sources": [
     {
       "name": "offloadcrew.com · Services",
@@ -24,7 +24,7 @@
       "url": "https://www.offloadcrew.com/legal.html"
     },
     {
-      "name": "Offload Crew Client Onboarding Checklist (Oct 20, 2026)",
+      "name": "Tradezip Client Onboarding Checklist (Oct 20, 2026)",
       "url": null
     },
     {
@@ -32,11 +32,11 @@
       "url": null
     },
     {
-      "name": "Offload CRM: services, accounts, assignments, contacts, tasks (supabase/schema.sql, README)",
+      "name": "Tradezip CRM: services, accounts, assignments, contacts, tasks (supabase/schema.sql, README)",
       "url": null
     },
     {
-      "name": "Offload Crew Launcher: workflow.html, the applet this replaces",
+      "name": "Tradezip Launcher: workflow.html, the applet this replaces",
       "url": null
     },
     {
@@ -45,14 +45,14 @@
     }
   ],
   "company": {
-    "name": "OffloadCrew",
+    "name": "Tradezip",
     "tagline": "You run the jobs. We'll run the office.",
     "positioning": "Back-office staffing for general contractors. Construction-trained, English-fluent remote assistants who work in the client's own email, phone line and software.",
     "promises": [
       "No upfront cost and no recruiting or placement fee; the client pays nothing until they have met their assistant and said yes",
       "A hand-picked assistant within about a week of the first call; most GCs are working with them within two weeks",
       "Every placement starts with a 2-week trial; cancel during it and pay only the prorated time worked, refunded within 10 business days",
-      "Onboarding is handled by Offload Crew: access and the first handoffs are set up so the assistant is useful from week one",
+      "Onboarding is handled by Tradezip: access and the first handoffs are set up so the assistant is useful from week one",
       "The client owns every account and can revoke access at any time; every assistant signs a confidentiality agreement"
     ],
     "terms": {
@@ -61,7 +61,7 @@
       "latePaymentPauseDays": 14,
       "noticeDays": 14,
       "refundBusinessDays": 10,
-      "replacement": "At Offload Crew's discretion; credit for days without coverage when the assistant is unavailable on Offload's side"
+      "replacement": "At Tradezip's discretion; credit for days without coverage when the assistant is unavailable on Tradezip's side"
     }
   },
   "plans": [
@@ -173,7 +173,7 @@
         "QuickBooks Online",
         "Google Workspace",
         "Jobber, Buildertrend or Houzz Pro",
-        "Tradezip Quote Builder when quoting through Offload"
+        "Tradezip Quote Builder when quoting through Tradezip"
       ]
     },
     {
@@ -378,7 +378,7 @@
           "trial": "week_2",
           "what": "W-9s, agreements and contact info, filed and current.",
           "cadence": "Per new sub, then an annual refresh of W-9s, licenses and agreements",
-          "approval": "The GC signs sub agreements. The VA prepares, sends, chases and files. W-9s hold taxpayer IDs: they stay in the GC's own drive or accounting system, never in Offload tools, email or chat.",
+          "approval": "The GC signs sub agreements. The VA prepares, sends, chases and files. W-9s hold taxpayer IDs: they stay in the GC's own drive or accounting system, never in Tradezip tools, email or chat.",
           "deliverables": [
             "Compliance matrix (one row per sub)",
             "Audit-ready sub file per trade partner",
@@ -493,7 +493,7 @@
           {
             "tool": "Phone line for subs",
             "need": "required",
-            "purpose": "Confirmation calls and texts. Offload assigns the client a Quo number the VA works from; the GC can forward their line to it"
+            "purpose": "Confirmation calls and texts. Tradezip assigns the client a Quo number the VA works from; the GC can forward their line to it"
           },
           {
             "tool": "Supplier accounts (lumber yard, electrical and plumbing supply)",
@@ -529,7 +529,7 @@
           {
             "system": "Client's Quo number",
             "level": "Member of the number",
-            "grantedBy": "Offload admin (Quo, then Refresh from Quo in the CRM)",
+            "grantedBy": "Tradezip admin (Quo, then Refresh from Quo in the CRM)",
             "when": "Before day 1"
           },
           {
@@ -1339,7 +1339,7 @@
           {
             "system": "Tradezip Quote Builder",
             "level": "Assistant login under the client's tenant",
-            "grantedBy": "Offload admin",
+            "grantedBy": "Tradezip admin",
             "when": "If the client quotes through Tradezip"
           }
         ],
@@ -1548,7 +1548,7 @@
           {
             "tool": "Phone line",
             "need": "required",
-            "purpose": "Offload assigns the client a Quo number (CRM → Settings → Lines) that the VA answers and texts from; the GC forwards the main line to it or publishes it. Or a seat on the GC's own system (RingCentral, Google Voice)"
+            "purpose": "Tradezip assigns the client a Quo number (CRM → Settings → Lines) that the VA answers and texts from; the GC forwards the main line to it or publishes it. Or a seat on the GC's own system (RingCentral, Google Voice)"
           },
           {
             "tool": "Company email (Google Workspace or Microsoft 365)",
@@ -1568,7 +1568,7 @@
           {
             "tool": "The GC's CRM or lead tool (Jobber, Buildertrend leads, HubSpot)",
             "need": "if_used",
-            "purpose": "Lead status, if the GC has one. Texts and calls on the client's Quo line are already in the Offload CRM"
+            "purpose": "Lead status, if the GC has one. Texts and calls on the client's Quo line are already in the Tradezip CRM"
           },
           {
             "tool": "Password manager",
@@ -1586,7 +1586,7 @@
           {
             "system": "Client's Quo number",
             "level": "Member of the number; the GC sets forwarding or coverage hours",
-            "grantedBy": "Offload admin and GC",
+            "grantedBy": "Tradezip admin and GC",
             "when": "Before day 1"
           },
           {
@@ -1660,7 +1660,7 @@
         "stage": "Foundation week in Crew Training",
         "gate": "Quiz and assignment each day; certification on Day 5",
         "items": [
-          "Day 1 · Foundation: what Offload does, the VA's role, the construction client profile, professional standards",
+          "Day 1 · Foundation: what Tradezip does, the VA's role, the construction client profile, professional standards",
           "Day 2 · English Communication: written standards, email structure and drills, phone and verbal, construction language and scripts",
           "Day 3 · Construction Deep Dive: the trades, project lifecycle, permits and compliance, invoicing and draws",
           "Day 4 · Tools & Systems: Google Workspace, QuickBooks Online, field service tools, file management and security",
@@ -1697,7 +1697,7 @@
     ],
     "internalSetup": [
       "Launcher login (the Quote Builder login) with the Assistant role; the launcher opens Crew Training, the CRM, Invoice Chaser and Workflows",
-      "Offload Gmail mailbox, connected in the CRM under Email; told in writing that work email is copied to the team mailbox",
+      "Tradezip Gmail mailbox, connected in the CRM under Email; told in writing that work email is copied to the team mailbox",
       "CRM: an assignment on the client (account → Assignments) so the VA sees that client only, never prices or contracts",
       "Quo: added as a member of the client's number, then Refresh from Quo in CRM → Settings → Lines",
       "Crew Training progress visible on the admin dashboard before the intro call",
@@ -1887,7 +1887,7 @@
         "offload": [
           "Hold the review call",
           "Keep: confirm the plan, widen access as needed, move to monthly billing",
-          "Swap: introduce another candidate, at Offload Crew's discretion",
+          "Swap: introduce another candidate, at Tradezip's discretion",
           "Stop: bill only the prorated time worked, refund the rest within 10 business days, revoke every access in the register"
         ],
         "client": [
@@ -1906,7 +1906,7 @@
           "Day 90: formal review with the GC; ask for a testimonial or referral"
         ],
         "client": [
-          "Monthly review with Offload",
+          "Monthly review with Tradezip",
           "Widen access as the remaining areas are handed off"
         ],
         "va": [
@@ -1957,7 +1957,7 @@
         "office"
       ],
       "level": "Member of the client's Quo number; the GC forwards their line or publishes the number",
-      "grantedBy": "Offload admin (Quo) and GC (forwarding)",
+      "grantedBy": "Tradezip admin (Quo) and GC (forwarding)",
       "when": "Before day 1",
       "revoke": "Remove from the Quo number; GC removes forwarding"
     },
@@ -2077,10 +2077,10 @@
         "projects",
         "office"
       ],
-      "level": "A copy, kept in the client's drive and the Offload CRM",
+      "level": "A copy, kept in the client's drive and the Tradezip CRM",
       "grantedBy": "GC",
       "when": "Trial days 1–3",
-      "revoke": "Deleted from Offload systems at offboarding on request"
+      "revoke": "Deleted from Tradezip systems at offboarding on request"
     },
     {
       "id": "bank",

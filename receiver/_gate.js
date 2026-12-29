@@ -1,4 +1,4 @@
-// Offload Crew Launcher — staging gate.
+// Tradezip Launcher — staging gate.
 //
 // Locks a test (preview) deployment to launcher admins, with no Vercel login:
 //
@@ -102,7 +102,7 @@ body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--
 .card{max-width:420px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
 h1{font-size:17px;margin:0 0 6px}p{margin:0 0 18px;color:var(--muted)}
 a.btn{display:inline-block;background:var(--btn);color:var(--btnfg);text-decoration:none;font-weight:600;padding:10px 16px;border-radius:10px}</style></head>
-<body><div class="card"><h1>${esc(appName)} is for Offload Crew admins</h1><p>${esc(message)}</p><a class="btn" href="${esc(openUrl)}">Open through the launcher</a></div></body></html>`
+<body><div class="card"><h1>${esc(appName)} is for Tradezip admins</h1><p>${esc(message)}</p><a class="btn" href="${esc(openUrl)}">Open through the launcher</a></div></body></html>`
 }
 
 // The middleware. `allow` lists extra paths that must stay reachable without
@@ -129,7 +129,7 @@ export function stagingGate({ appName, appKey, allow = [] } = {}) {
       if (!secret) return deny(503, 'This test site is locked, and its lock is not set up yet (LAUNCHER_GATE_SECRET).')
       const who = await readGateCookie(cookieValue(request.headers.get('cookie')), secret)
       if (who) return undefined
-      return deny(403, 'Sign in to the Offload Crew Launcher as an admin, then open it from there. No other login is needed.')
+      return deny(403, 'Sign in to the Tradezip Launcher as an admin, then open it from there. No other login is needed.')
     } catch (err) {
       console.error('[gate]', err && err.message)
       return deny(500, 'Something went wrong checking your access. Open it from the launcher again.')

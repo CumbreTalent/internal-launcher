@@ -22,7 +22,7 @@ if (fs.existsSync(out) && !process.argv.includes('--force')) {
 
 const { signingKey, publicKey } = generateKeyPair()
 fs.writeFileSync(out, [
-  '# Offload Crew Launcher single sign-on keys. Do not commit or share this file.',
+  '# Tradezip Launcher single sign-on keys. Do not commit or share this file.',
   '',
   '# Launcher project ONLY (secret):',
   `LAUNCHER_SIGNING_KEY=${signingKey}`,
